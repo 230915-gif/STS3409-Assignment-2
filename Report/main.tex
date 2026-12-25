@@ -1,0 +1,335 @@
+\documentclass[11pt, a4paper, onecolumn]{article}
+
+% Packages for layout, font, images, and tables
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx} % Times New Roman font style
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amsmath}
+
+% Define light gray color for the table header
+\definecolor{headergray}{RGB}{235, 235, 235}
+
+% Increase table row padding to match the vertical spacing in the image
+\renewcommand{\arraystretch}{1.5}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    
+    % UPM Logo (Make sure 'logo upm.jpg' is in your project folder)
+    \includegraphics[width=5.5cm]{logo upm.jpg} \\[0.6cm]
+    
+    % Department and Faculty
+    \textbf{DEPARTMENT OF MATHEMATICS AND STATISTICS} \\
+    \textbf{FACULTY OF SCIENCE} \\[0.7cm]
+    
+    % Semester
+    \textbf{SEMESTER 1, 2026/2027} \\[1.2cm]
+    
+    % Course Code and Title
+    \textbf{STS3409} \\
+    \textbf{COMPUTATIONAL STATISTICS} \\[1.2cm]
+    
+    % Assessment Title
+    \textbf{ASSIGNMENT 2} \\[1.2cm]
+    
+    % Lecturer
+    \textbf{LECTURER:} \\
+    DR. AHMAD HAKIIM BIN JAMALUDDIN \\[0.8cm]
+    
+    % Group Number
+    \textbf{GROUP Q} \\[0.8cm]
+    
+    % Group Members Table (3 Data Rows)
+    \textbf{GROUP MEMBERS:} \\[0.1cm]
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.2cm}|p{9.2cm}|>{\centering\arraybackslash}p{2.8cm}|}
+        \hline
+        \rowcolor{headergray}
+        NO. & \multicolumn{1}{c|}{NAME} & MATRIC NO. \\
+        \hline
+        1 & NURIN IMANI BINTI NASIR & 222398 \\
+        \hline
+        2 & MUHAMMAD IMAN FAHMI BIN ZULKIFLI & 230686 \\
+        \hline
+        3 & AINA ADYRIANA BINTI ABU BAKAR & 230915 \\
+        \hline
+    \end{tabular}
+
+\end{titlepage}
+
+%---------- SECOND PAGE ------------
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+%---------- INTRODUCTION ---------
+\section{Introduction}
+
+Climate change and climate variability have become important concerns worldwide due to their potential impacts on the environment, ecosystems, and human activities. Climate variables such as temperature, rainfall, and evaporation provide valuable information for understanding changes in climatic conditions over time. Therefore, statistical analysis is essential to identify patterns, examine differences between climate conditions, and detect unusual observations that may indicate extreme weather events.
+
+This study focuses on daily climate data from Timor-Leste, involving three main climate variables: temperature, rainfall, and evaporation. The analysis extends the previous work by applying statistical inference and advanced anomaly detection techniques to investigate climate patterns and variations. The use of multiple climate variables also allows the study to examine relationships between different climatic conditions and identify observations that may be considered unusual.
+
+The main objective of this study is to apply statistical methods to analyse climate variability and identify potential climate anomalies. Hypothesis testing and Analysis of Variance (ANOVA) are used to examine differences in climate variables across selected groups, such as seasons, decades, and El Niño--Southern Oscillation (ENSO) phases. In addition, Generalized Linear Models (GLMs) are applied to investigate the relationships between climate variables and selected explanatory factors. Various outlier detection techniques are also implemented to identify unusual observations using both univariate and multivariate approaches.
+
+To support the analysis, an interactive ShinyR dashboard is developed to present statistical results, model diagnostics, and climate anomaly visualizations. The dashboard allows users to explore the data and examine the statistical evidence in a more interactive manner.
+
+Overall, this study aims to provide a statistical understanding of climate variations in Timor-Leste by combining statistical inference, regression modelling, and anomaly detection. The findings are intended to support the identification and interpretation of unusual climate observations and provide further insights into the country's climate patterns.
+
+
+%---------- METHODOLOGY -----------
+\section{Methodology}
+
+\subsection{Data Description and Preparation}
+
+This study uses daily climate data from Timor-Leste, obtained from the previous assignment. The dataset consists of three main climate variables: temperature (\texttt{temp\_c}), rainfall (\texttt{rain\_mm\_day}), and evaporation (\texttt{evap\_mm\_day}). The data were organized according to date, year, month, and season to support the statistical analysis. Seasonal classification was used to compare climate conditions between the wet and dry seasons. In addition, ENSO phases were included to provide further context when examining climate variability.
+
+\subsection{Hypothesis Testing and ANOVA}
+
+Hypothesis testing was conducted to examine whether significant differences existed in climate variables across selected groups, such as seasons, decades, and ENSO phases. Depending on the data characteristics and assumptions, several statistical tests were made available, including Welch's t-test, Wilcoxon rank-sum test, One-Way Analysis of Variance (ANOVA), and Kruskal--Wallis test.
+
+The assumptions of the statistical tests were assessed using Shapiro--Wilk and Levene's tests to examine normality and homogeneity of variance, respectively. Where appropriate, post-hoc analysis was conducted using Tukey's Honestly Significant Difference (HSD) test or pairwise Wilcoxon tests with Bonferroni adjustment. The p-value was used to determine whether there was sufficient statistical evidence of differences between groups at the 5\% significance level.
+
+\subsection{Generalized Linear Models}
+
+Generalized Linear Models (GLMs) were applied to investigate the relationships between climate variables and selected explanatory factors. Different model distributions and link functions were considered according to the type of response variable.
+
+The Gaussian distribution with an identity link was used for continuous response variables, while the Gamma distribution with a log link was considered for positive continuous variables. For count-based responses, Poisson and Negative Binomial models with a log link were included to account for count data and potential overdispersion.
+
+Model coefficients, standard errors, and diagnostic plots were examined to assess the relationships between the response variables and their predictors. These analyses provide information on how selected climate factors vary with time and other explanatory variables.
+
+\subsection{Climate Anomaly and Outlier Detection}
+
+Several outlier detection techniques were implemented to identify unusual climate observations. The univariate methods included the Z-score, Interquartile Range (IQR), and Modified Z-score based on the Median Absolute Deviation (MAD). These methods identify observations that differ substantially from the overall distribution of an individual climate variable.
+
+For multivariate detection, Mahalanobis distance and robust Minimum Covariance Determinant (MCD) methods were included to identify observations with unusual combinations of climate variables. Cook's distance was also used to examine influential observations in regression models.
+
+Both graphical and quantitative approaches were considered to support the identification of potential anomalies. Detected observations were examined using their dates, climate variables, seasons, and ENSO classifications to provide further climatological context. However, statistical outliers were not automatically treated as errors, as they may represent genuine extreme climate events.
+
+\subsection{Statistical Computing and Visualization}
+
+All statistical analyses were implemented using the R programming language through an interactive ShinyR dashboard. Packages including \texttt{dplyr}, \texttt{ggplot2}, \texttt{plotly}, \texttt{car}, \texttt{robustbase}, and \texttt{MASS} were used to support data processing, statistical modelling, diagnostic analysis, and visualization. The dashboard provides interactive outputs to facilitate the exploration and interpretation of statistical results.
+
+%---------- STATISTICAL INTERPRETATIONS ----------
+\section{Statistical Interpretations}
+
+\subsection{Hypothesis Testing and ANOVA}
+
+A Welch Two-Sample t-test was conducted to examine whether the mean daily rainfall differed significantly between the wet and dry seasons. The results showed a statistically significant difference between the two seasons, with a test statistic of $t = -32.664$, degrees of freedom of $10,391.49$, and a p-value of less than 0.0001. Therefore, the null hypothesis was rejected at the 5\% significance level.
+
+The mean daily rainfall during the wet season was 7.211 mm/day, compared to 2.143 mm/day during the dry season. The estimated mean difference (Dry Season $-$ Wet Season) was between -5.372 and -4.764 mm/day based on the 95\% confidence interval. Cohen's $d$ was 0.574, indicating a medium effect size. These results suggest that rainfall was considerably higher during the wet season than during the dry season.
+
+The assumption diagnostics indicated unequal variances between the two groups, as Levene's test was statistically significant ($F = 979.53$, $p < 0.0001$). The Shapiro--Wilk test on the model residuals also indicated a departure from normality ($W = 0.61663$, $p < 0.0001$). However, the Welch t-test was used because it does not require equal population variances. The large sample size should also be considered when interpreting the statistical significance of the results.
+
+\subsection{Generalized Linear Model Interpretation}
+
+A Gaussian Generalized Linear Model (GLM) with an identity link was fitted to investigate the relationship between daily temperature and three explanatory variables: year, season, and daily evaporation. The model was based on 14,974 observations.
+
+The estimated coefficient for year was -0.0015 ($p = 0.0388$), indicating a small negative association between year and temperature after controlling for the other predictors. Season had a positive coefficient of 1.0538 ($p < 0.0001$), suggesting that the expected temperature during the wet season was approximately 1.0538$^\circ$C higher than during the dry season, holding the other variables constant.
+
+Daily evaporation had a negative coefficient of -0.3967 ($p < 0.0001$). This indicates that an increase of 1 mm/day in evaporation was associated with an estimated decrease of 0.3967$^\circ$C in temperature, assuming the other predictors remained constant. All three explanatory variables were statistically significant at the 5\% significance level.
+
+The model produced an Akaike Information Criterion (AIC) of 43,345.09 and a Bayesian Information Criterion (BIC) of 43,383.16. The residual deviance divided by its degrees of freedom was 1.058, suggesting that the residual variation was relatively close to the model's expected scale. However, the diagnostic plots should also be considered when assessing model adequacy.
+
+Cook's distance was used to identify influential observations. Using the sensitivity analysis cutoff of $D > 0.00080$, 13 observations (0.09\%) were removed. The estimated coefficients changed only slightly after removing these observations. For example, the coefficient for season changed from 1.0538 to 1.0582. This indicates that the estimated relationships were relatively stable under this particular influence-removal check.
+
+\subsection{Outlier Detection and Statistical Impact}
+
+Multivariate outlier detection was performed using the classical Mahalanobis distance method based on the climate variables. At the selected chi-square quantile threshold of 0.975, a total of 425 observations out of 14,974 (2.84\%) were identified as potential multivariate outliers.
+
+The detected observations included unusual combinations of temperature, rainfall, and evaporation values. For example, the observation recorded on 1 June 1978 had a temperature of 23.77$^\circ$C, rainfall of 250.46 mm/day, and evaporation of 6.68 mm/day. It recorded a Mahalanobis distance of 826.74, indicating an unusually large distance from the centre of the multivariate distribution.
+
+A sensitivity analysis was also conducted to examine the effect of the flagged observations on rainfall statistics. After excluding the 425 flagged observations, the mean rainfall decreased from 4.2415 to 3.2047 mm/day, representing a reduction of 24.44\%. The standard deviation also decreased from 9.1690 to 5.7769 mm/day, indicating that the flagged observations contributed substantially to the overall variation in rainfall.
+
+These findings indicate that the flagged observations
+contributed substantially to rainfall variability.
+However, potential outliers should be examined carefully
+because they may represent genuine extreme weather events
+rather than data errors.
+
+%---------- CLIMATOLOGICAL FINDINGS -----------
+\section{Climatological Findings}
+The analysis examines daily climate observations for Timor-Leste
+spanning 41 calendar years (1 January 1974 to 30 December 2014),
+comprising $n = 14,974$ complete records with zero missing values
+and no duplicate dates. Note that one calendar day at the end of
+the series (31 December 2014) is absent from the record, leaving
+1,270 observations in December rather than 1,271. The dataset
+exceeds the minimum assignment requirement of 25 years and
+9,000 observations, providing a sufficient baseline for
+evaluating extreme weather anomalies, seasonal cycles, and
+inter-annual trends.
+
+Table~\ref{tab:summary_stats} summarizes the distributional properties of the three primary daily climate variables across the 1974--2014 period.
+
+\begin{table}[h!]
+\centering
+\caption{Descriptive summary statistics for daily Timor-Leste climate indicators (1974--2014, $n = 14,974$).}
+\label{tab:summary_stats}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{Median} & \textbf{Std. Dev.} & \textbf{Minimum} & \textbf{Maximum} \\
+\midrule
+Temperature ($^\circ$C) & 24.28 & 24.31 & 1.16 & 20.03 & 28.00 \\
+Rainfall (mm/day) & 4.24 & 0.30 & 9.17 & 0.00 & 250.46 \\
+Evaporation (mm/day) & 3.76 & 3.87 & 1.50 & 0.62 & 11.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Daily temperature exhibits a narrow, symmetric tropical profile centered near $24.28^\circ$C (median $24.31^\circ$C, standard deviation $1.16^\circ$C), bounded between $20.03^\circ$C and $28.00^\circ$C. Evaporation follows a similarly moderate distribution (mean $3.76$ mm/day, median $3.87$ mm/day, range $0.62$--$11.45$ mm/day). In sharp contrast, daily rainfall is strongly right-skewed: the mean ($4.24$ mm/day) exceeds the median ($0.30$ mm/day) by more than an order of magnitude, and the standard deviation ($9.17$ mm/day) is more than twice the mean. More than 25\% of all days record $0.00$ mm of precipitation, whereas extreme convective or cyclonic events reach up to $250.46$ mm in a single day.
+
+\subsection{Anomalies}
+Because Timor-Leste's rainfall distribution is severely zero-inflated and right-skewed, anomaly detection combines both univariate and multivariate criteria:
+
+\subsubsection*{Univariate Methods and Zero-Inflation Considerations}
+Three quantitative univariate rules are implemented in the dashboard: the classical Z-score ($|z| > \text{threshold}$), the Tukey IQR fence rule ($1.5 \times \text{IQR}$ mild or $3.0 \times \text{IQR}$ extreme), and the Modified Z-score based on the Median Absolute Deviation (MAD):
+\begin{equation}
+    M_i = \frac{0.6745\,(x_i - \tilde{x})}{\operatorname{MAD}},
+\end{equation}
+supplemented by Grubbs' test for the single most extreme observation under an assumption of normality. On raw daily rainfall, the high proportion of zero-precipitation days causes MAD-based Modified Z-scores to over-flag normal wet-day events. Restricting the univariate evaluation to wet days ($\text{rain} > 0$ mm/day), applying the extreme $3.0 \times \text{IQR}$ fence, or moving to multivariate methods mitigates this zero-inflation artifact.
+
+\subsubsection*{Multivariate Mahalanobis Distance and Robust MCD}
+To capture joint climate anomalies across temperature, rainfall, and evaporation simultaneously ($\mathbf{x}_i = [\text{temp\_c}_i,\; \text{rain\_mm\_day}_i,\; \text{evap\_mm\_day}_i]^\top$), the squared Mahalanobis distance is computed as:
+\begin{equation}
+    D_i^2 = (\mathbf{x}_i - \boldsymbol{\mu})^\top \boldsymbol{\Sigma}^{-1} (\mathbf{x}_i - \boldsymbol{\mu}),
+\end{equation}
+and compared against a $\chi^2_{p=3}$ quantile threshold (default $97.5\%$). To guard against masking and swamping effects caused by extreme storm days inflating the classical sample mean $\boldsymbol{\mu}$ and covariance matrix $\boldsymbol{\Sigma}$, the dashboard additionally computes the outlier-resistant Minimum Covariance Determinant (MCD) estimator ($\alpha \in [0.50, 0.90]$). Agreement between classical and robust MCD classifications is evaluated via a confusion matrix, and genuine meteorological extremes are cross-referenced with ENSO phases prior to any exclusion. Sensitivity analysis confirms the robustness of long-term means, medians, OLS trend slopes, $R^2$, and pairwise correlations both with and without flagged anomalies.
+
+\subsection{Trends}
+
+To evaluate intra-annual variability and long-term patterns, the dashboard partitions daily observations into two climatological seasons:
+\begin{itemize}
+    \item \textbf{Dry Season (May--November):} $8,774$ days (58.6\% of the record).
+    \item \textbf{Wet Season (December--April):} $6,200$ days (41.4\% of the record).
+\end{itemize}
+
+Annual trends are evaluated using LOESS smoothing overlaid on annual means, paired with group comparisons across season, decade (1970s--2010s), and calendar-year El Ni\~no--Southern Oscillation (ENSO) phase approximations. Years are classified into four phases: \textbf{El Ni\~no} (1982, 1983, 1987, 1991, 1992, 1997, 1998, 2002, 2009), \textbf{La Ni\~na} (1974, 1975, 1988, 1989, 1999, 2000, 2007, 2008, 2011), \textbf{Transition (El Ni\~no/La Ni\~na)} (2010), and \textbf{Neutral} (all remaining years). Note that the 2015 and 2016 El Ni\~no years defined in the dashboard lookup lie outside the 1974--2014 data span and are not represented in the summary. Because whole-year calendar labels serve as an exploratory approximation, sub-seasonal monsoon and cyclone records should be cross-referenced when attributing specific extreme events.
+
+For formal hypothesis testing, Welch two-sample $t$-tests and one-way ANOVA (with Tukey--Kramer post-hoc adjustments for unbalanced group sizes) are paired with non-parametric alternatives (Wilcoxon rank-sum and Kruskal--Wallis tests with Bonferroni-adjusted pairwise comparisons). Given the large sample size ($n = 14,974$), small deviations from normality trigger statistically significant Shapiro--Wilk results (evaluated on a 5,000-observation residual subsample). Consequently, practical significance is emphasized using standardized effect sizes: Cohen's $d$ (benchmarks: 0.2, 0.5, 0.8), rank-biserial $r$ (0.1, 0.3, 0.5), and $\eta^2$ / $\omega^2$ (0.01, 0.06, 0.14).
+
+\subsubsection*{General Linear Modeling of Climate Drivers}
+To quantify long-term trends and drivers of daily and monthly climate variability, four Generalized Linear Model (GLM) specifications are employed:
+\begin{enumerate}
+    \item \textbf{Gaussian GLM (Identity Link):} Models continuous daily temperature and evaporation as functions of year, season, ENSO phase, and co-occurring meteorological variables.
+    \item \textbf{Gamma GLM (Log Link):} Models strictly positive daily rainfall intensities under configurable wet-day thresholds ($> 0.0$ mm/day, $\ge 0.1$ mm/day, or the WMO standard $\ge 1.0$ mm/day), avoiding distortion from zero-inflated dry days.
+    \item \textbf{Poisson and Negative Binomial GLMs (Log Link):} Model pre-aggregated monthly counts of extreme rain days ($> 30$ mm/day), heavy rain days ($> 20$ mm/day), and wet days ($> 0$ mm/day). Where the Poisson dispersion ratio (Deviance/df or Pearson $\chi^2$/df) exceeds $1.2$, indicating overdispersion, the Negative Binomial model is preferred based on AIC/BIC comparison and the estimated dispersion parameter $\theta$.
+\end{enumerate}
+
+Model influence and robustness are assessed using Cook's distance ($D_i > 4/n$), accompanied by a sensitivity refit comparing full-sample coefficient estimates ($\beta_{\text{full}}$) against trimmed estimates after excluding high-influence observations at standard ($4/n$), conservative ($12/n$), or extreme-only ($40/n$) cutoffs.
+
+
+\subsubsection{Rainfall Trend Results and Interpretation}
+
+The rainfall trend analysis showed a slight positive slope of
+0.00592 mm/day per year. However, the trend was not statistically
+significant ($p = 0.3497$). After removing flagged outliers, the
+slope increased slightly to 0.00644 mm/day per year, but remained
+non-significant ($p = 0.1123$). Therefore, there is insufficient
+statistical evidence of a significant long-term rainfall trend
+during the study period.
+
+%---------- CONCLUSION -----------
+\section{Conclusion}
+This study examined 41 years of daily climate observations for Timor-Leste (1974--2014; $n = 14,974$), integrating exploratory analysis, parametric and non-parametric hypothesis testing, Generalized Linear Models (GLMs), and univariate as well as multivariate anomaly detection within an interactive analytics dashboard.
+
+Overall, the dataset reveals a stable tropical thermal and evaporative regime alongside a highly skewed, zero-inflated precipitation profile. Daily temperatures remain tightly clustered around a mean of $24.28^\circ$C (SD $= 1.16^\circ$C), while evaporation averages $3.76$ mm/day (SD $= 1.50$ mm/day). In contrast, rainfall exhibits extreme variability (mean $= 4.24$ mm/day, median $= 0.30$ mm/day, maximum $= 250.46$ mm/day), with more than a quarter of all days recording zero rainfall. Because this distributional asymmetry affects classical statistical assumptions, pairing parametric tests with non-parametric alternatives, standardized effect sizes, and family-appropriate GLMs (Gaussian, Gamma, Poisson, and Negative Binomial) provides more reliable inference than relying on $p$-values alone.
+
+For anomaly detection, the zero-inflated structure of daily rainfall demonstrates why standard MAD-based Modified Z-scores can over-flag routine wet days when dry days are retained. Evaluating wet-day subsets, applying extreme IQR fences ($3.0 \times \text{IQR}$), and deploying multivariate Mahalanobis distance ($D^2$) with the outlier-resistant Minimum Covariance Determinant (MCD) estimator offer stronger protection against masking and swamping effects. Crucially, sensitivity analyses comparing full and trimmed samples ensure that genuine meteorological extremes are interpreted transparently rather than discarded arbitrarily.
+
+Two limitations should be considered when interpreting these results. First, although the dataset spans 41 years (14,974 observations), it ends on 30 December 2014 and does not include the final day of the year. Second, calendar-year ENSO labels serve as an exploratory approximation; attributing specific extreme rainfall or drought events requires cross-referencing sub-seasonal monsoon and cyclone records. Future extensions incorporating longer historical records, finer monthly ENSO indices (e.g., ONI), and spatial station data would further strengthen climate trend assessment and extreme-event attribution for Timor-Leste.
+
+\clearpage
+%---------- PEER REVIEW EVALUATIONS -----------
+\section{Peer Review Evaluations}
+\subsection*{A. Individual Contributions}
+
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Group Member} & \textbf{Specific Contributions} \\
+\midrule
+Nurin Imani Binti Nasir (222398) &
+Contributed to data preparation, statistical analysis, ShinyR dashboard development, and slide preparation. \\
+
+Muhammad Iman Fahmi Bin Zulkifli (230686) &
+Contributed to statistical analysis, climatological findings, report writing and problem-solving. \\
+
+Aina Adyriana Binti Abu Bakar (230915) &
+Contributed to report writing, statistical interpretation, ShinyR dashboard development and reviewing project outcomes. \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\subsection*{B. Confidential Peer-Rating Matrix}
+
+Each member evaluated the other members based on five criteria using a scale from 1 (Poor) to 5 (Excellent).
+
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+\textbf{Rating} & \textbf{Description} \\
+\midrule
+1 & Poor \\
+2 & Below Average \\
+3 & Satisfactory \\
+4 & Good \\
+5 & Excellent \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{C. Peer Evaluation Results}
+
+\small
+\noindent
+R = Responsibility, I = Initiative, C = Communication, Co = Cooperation, CW = Contribution to Group Work.
+
+\begin{center}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Evaluator} & \textbf{Member} & \textbf{R} & \textbf{I} & \textbf{C} & \textbf{Co} & \textbf{CW} & \textbf{Avg.} \\
+\midrule
+Aina & Fahmi  & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+Aina & Nurin & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+Fahmi & Aina  & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+Fahmi & Nurin & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+Nurin & Aina & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+Nurin & Fahmi & 5 & 5 & 5 & 5 & 5 & 5.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\normalsize
+\subsection*{D. Overall Peer Evaluation Summary}
+
+The overall scores are calculated based on the average ratings received from the other two group members.
+
+\begin{center}
+\small
+\begin{tabular}{lc}
+\toprule
+\textbf{Group Member} & \textbf{Overall Score} \\
+\midrule
+Nurin Imani Binti Nasir & 5.00 / 5.00 \\
+Muhammad Iman Fahmi Bin Zulkifli & 5.00 / 5.00 \\
+Aina Adyriana Binti Abu Bakar & 5.00 / 5.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\end{document}

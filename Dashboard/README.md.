@@ -1,0 +1,5 @@
+# Shiny Dashboard
+
+This folder contains the R code and related files used to develop the interactive Shiny Dashboard for the Timor-Leste climate data analysis.
+
+**Live Dashboard:** [Open Timor-Leste Climate Dashboard](https://nrnimani.shinyapps.io/STS3409_TimorLeste_Climate_GA2/)
